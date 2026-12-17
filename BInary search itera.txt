@@ -1,0 +1,47 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int binarySearch(int *a, int n, int key)
+{
+    int low = 0, high = n - 1, mid;
+
+    while (low <= high)
+    {
+        mid = low + (high - low) / 2;
+
+        if (a[mid] == key)
+            return mid;
+        else if (a[mid] < key)
+            low = mid + 1;
+        else
+            high = mid - 1;
+    }
+    return -1;
+}
+
+int main()
+{
+    int *a, n, i, key, pos;
+
+    printf("Enter the no. of elements: ");
+    scanf("%d", &n);
+
+    a = (int *)malloc(n * sizeof(int));
+
+    printf("Enter the elements in sorted order: ");
+    for (i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter the key to search: ");
+    scanf("%d", &key);
+
+    pos = binarySearch(a, n, key);
+
+    if (pos == -1)
+        printf("Key %d not found", key);
+    else
+        printf("Key %d found at index %d", key, pos);
+
+    free(a);
+    return 0;
+}
